@@ -12,3 +12,5 @@ spec:
   postgresql:
     parameters:
       max_connections: "200"
+      # Hybrid post-quantum key exchange first; reloads without a restart
+      ssl_groups: "X25519MLKEM768:X25519:prime256v1"
