@@ -13,6 +13,9 @@ spec:
     replicaCount: 2
     crds:
       enabled: true
+    # Delete a Certificate's Secret along with the Certificate, so moved or
+    # removed Certificates don't leave stale CA/TLS Secrets behind.
+    enableCertificateOwnerRef: true
     prometheus:
       enabled: true
       servicemonitor:
