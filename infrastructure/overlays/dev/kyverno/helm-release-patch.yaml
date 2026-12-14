@@ -46,3 +46,14 @@ spec:
         rollingUpdate:
           maxSurge: 0
           maxUnavailable: 1
+    reportsController:
+      # The chart default (128Mi limit) leaves no room for the binary's page
+      # cache: anon usage is ~52Mi, so the kernel keeps evicting and re-reading
+      # the controller's own file pages (~460k refaults/10s). That's invisible
+      # on kbedge001's NVMe, but on kbedge002's HDD it pins the disk at ~180MB/s
+      # of reads and fires NodeDiskIOSaturation.
+      resources:
+        requests:
+          memory: 128Mi
+        limits:
+          memory: 384Mi
